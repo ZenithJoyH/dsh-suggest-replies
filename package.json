@@ -1,0 +1,62 @@
+{
+  "name": "dsh-suggest-replies",
+  "version": "0.4.3",
+  "description": "DSH web plugin: Codex-style suggested replies above the composer, written by the session model. DSH Web 插件：输入框上方的回复建议，由会话模型生成。",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "suggestion",
+    "reply",
+    "composer",
+    "web"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZenithJoyH/dsh-suggest-replies.git"
+  },
+  "homepage": "https://github.com/ZenithJoyH/dsh-suggest-replies#readme",
+  "bugs": {
+    "url": "https://github.com/ZenithJoyH/dsh-suggest-replies/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/config.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --check lib/index.js && node --check lib/client.js && node --check lib/config.js && node test/host.test.mjs && node test/client.smoke.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
